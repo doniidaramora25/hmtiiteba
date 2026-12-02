@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { login } from "./actions";
+export default async function Login({ searchParams }: { searchParams: Promise<{error?:string}> }) {
+  const { error } = await searchParams;
+  return <main className="adminShell" style={{minHeight:"100vh",padding:"1px 20px"}}><div className="authBox"><Link className="brand" href="/">HMTI <span>ITEBA</span></Link><h1>Sing In</h1><p className="muted">Masuk untuk mengelola konten website HMTI ITEBA periode 2026/2027.</p>{error&&<p className="error">{error}</p>}<form className="form" action={login}><label>Email pengurus<input name="email" type="email" required autoComplete="username" placeholder="admin@hmti-iteba.id"/></label><label>Kata sandi<input name="password" type="password" required autoComplete="current-password"/></label><button className="btn" type="submit">Masuk ke dashboard →</button></form><p className="muted" style={{fontSize:11,marginTop:20}}>Akses hanya untuk akun pengurus yang telah dibuat oleh administrator.</p></div></main>;
+}
